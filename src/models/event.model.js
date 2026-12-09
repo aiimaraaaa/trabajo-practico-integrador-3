@@ -1,23 +1,39 @@
-import { model, Schema, Types } from "mongoose";
+import { Schema, model } from "mongoose";
 
-const eventSchema = new Schema(
+const songSchema = new Schema(
   {
-    title: { type: String, required: true, unique: true, trim: true },
-    description: { type: String, required: true },
-    startDate: { type: Date, required: true },
-    endDate: { type: Date, required: true },
-    capacity: { type: Number, required: true, min: 1 },
-    price: { type: Number, default: 0, min: 0 },
-    status: { type: String, enum: ["scheduled", "cancelled", "finished"], default: "scheduled" },
-    location: {
-      venue: { type: String, required: true },
-      address: { type: String, required: true },
-      city: { type: String, required: true },
+    title: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+      minlength: 2,
+      maxlength: 100,
     },
-    organizer: { type: Types.ObjectId, ref: "User", required: true },
-    categories: [{ type: Types.ObjectId, ref: "Category" }],
+    artist: {
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 2,
+      maxlength: 50,
+    },
   },
-  { timestamps: true, versionKey: false }
+  {
+    timestamps: true,
+    versionKey: false,
+    
+    toJSON: { virtuals: true },
+    toObject: { virtuals: true },
+  },
 );
 
-export const EventModel = model("Event", eventSchema);
+
+songSchema.virtual("playlists", {
+  ref: "Playlist",
+  localField: "_id",
+  foreignField: "songs",
+});
+
+const Song = model("Song", songSchema);
+
+export default Song;

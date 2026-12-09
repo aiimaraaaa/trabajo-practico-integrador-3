@@ -1,22 +1,50 @@
-import { model, Schema } from "mongoose";
+import { Schema, model } from "mongoose";
 
-const categorySchema = new Schema(
+
+const coverSchema = new Schema(
   {
-    name: { type: String, required: true, unique: true, trim: true },
-    description: { type: String, maxlength: 200 },
+    color: {
+      type: String,
+      required: true,
+      enum: ["red", "blue", "green", "black"],
+    },
+    imageUrl: { type: String, required: true, trim: true },
   },
-  {
-    timestamps: true,
-    versionKey: false,
-    toJSON: { virtuals: true },
-    toObject: { virtuals: true },
-  }
+  { _id: false },
 );
 
-categorySchema.virtual("events", {
-  ref: "Event",
-  localField: "_id",
-  foreignField: "categories",
-});
+const playlistSchema = new Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+      minlength: 3,
+      maxlength: 100,
+    },
+    visibility: {
+      type: String,
+      enum: ["private", "public"],
+      default: "private",
+    },
 
-export const CategoryModel = model("Category", categorySchema);
+    
+    cover: { type: coverSchema, required: true },
+
+    
+    owner: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+
+    
+    songs: [{ type: Schema.Types.ObjectId, ref: "Song" }],
+  },
+  { timestamps: true, versionKey: false },
+);
+
+const Playlist = model("Playlist", playlistSchema);
+
+export default Playlist;
