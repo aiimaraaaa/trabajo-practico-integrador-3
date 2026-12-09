@@ -1,6 +1,5 @@
 import { Schema, model } from "mongoose";
 
-
 const coverSchema = new Schema(
   {
     color: {
@@ -29,7 +28,6 @@ const playlistSchema = new Schema(
       default: "private",
     },
 
-    
     cover: { type: coverSchema, required: true },
 
     
@@ -39,7 +37,6 @@ const playlistSchema = new Schema(
       required: true,
     },
 
-    
     songs: [{ type: Schema.Types.ObjectId, ref: "Song" }],
   },
   { timestamps: true, versionKey: false },

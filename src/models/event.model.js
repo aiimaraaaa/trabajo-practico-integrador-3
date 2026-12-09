@@ -2,6 +2,7 @@ import { Schema, model } from "mongoose";
 
 const songSchema = new Schema(
   {
+
     title: {
       type: String,
       required: true,
@@ -21,12 +22,11 @@ const songSchema = new Schema(
   {
     timestamps: true,
     versionKey: false,
-    
+
     toJSON: { virtuals: true },
     toObject: { virtuals: true },
   },
 );
-
 
 songSchema.virtual("playlists", {
   ref: "Playlist",

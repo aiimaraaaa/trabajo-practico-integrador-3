@@ -2,7 +2,7 @@ import { Schema, model } from "mongoose";
 
 const userSchema = new Schema(
   {
-    
+
     username: { type: String, required: true, unique: true },
     email: {
       type: String,
@@ -23,13 +23,12 @@ const userSchema = new Schema(
       required: true,
     },
 
-    
     deletedAt: { type: Date, default: null },
   },
   {
     timestamps: true,
     versionKey: false,
-    
+
     toJSON: { virtuals: true },
     toObject: { virtuals: true },
   },
